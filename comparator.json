@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DytBoNT.lp_farkas_identifiability_soundness_thm",
+    "DytBoNT.hitting_set_minimax_emg_lower_bound_soundness_thm",
+    "DytBoNT.post_weakening_antigravity_and_safety_soundness_thm",
+    "DytBoNT.hyoid_model_exact_anatomical_invariants_thm",
+    "DytBoNT.torticollis_and_anterocollis_farkas_identifiability_thm",
+    "DytBoNT.superficial_emg_identifiability_barrier_thm",
+    "DytBoNT.laterocollis_k2_exact_minimax_emg_optimality_thm",
+    "DytBoNT.torticollis_k3_beats_all8_superficial_emg_thm",
+    "DytBoNT.certified_safe_bont_allocations_four_phenotypes_thm",
+    "DytBoNT.unsafe_bont_failure_witnesses_and_pareto_wall_thm"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

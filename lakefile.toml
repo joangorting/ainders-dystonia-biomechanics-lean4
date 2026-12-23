@@ -1,0 +1,28 @@
+name = "dyt2_bont_opensim_lean4"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 inverse identifiability, minimax needle-EMG placement, and safety-constrained virtual-weakening certification on the open 72-actuator OpenSim HYOID cervical musculoskeletal model"
+license = "MIT"
+keywords = ["math", "biomechanics", "opensim", "cervical-dystonia", "linear-programming", "farkas", "formal-verification"]
+defaultTargets = ["DytBoNT", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DytBoNT"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
