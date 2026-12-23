@@ -72,13 +72,15 @@ sources:
       - "Anders Houlberg"
     id: "dyt2-dystonia-biomechanics-lean4-v1"
     type: "original-proof"
-    location: "https://github.com/joangorting/ainders-dystonia-biomechanics-lean4"
-    relationship: "formalizes"
+    location: "Challenge.lean and Solution.lean"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Author's companion v1.0.0 technical paper (dyt2_bont_opensim_lean4.pdf),
-      distributed alongside this repository in the v1.0.0 release archive.
-      Presents the ten theorems formalized in Challenge.lean and Solution.lean.
+      Original formalization and companion v1.0.0 technical paper
+      (dyt2_bont_opensim_lean4.pdf) by Anders Houlberg (ORCID
+      0009-0001-5943-3957, Ainders Math Lab, Copenhagen), distributed
+      alongside this repository in the v1.0.0 release archive. Presents the
+      ten theorems formalized in Challenge.lean and Solution.lean.
   - title: "The inclusion of hyoid muscles improve moment generating capacity and dynamic simulations in musculoskeletal models of the head and neck"
     authors:
       - "Jonathan D. Mortensen"
