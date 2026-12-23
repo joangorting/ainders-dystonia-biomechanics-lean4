@@ -2,53 +2,74 @@
 version: "v0.4"
 
 project:
-  name: "DytBoNT: Certified Musculoskeletal Inverse Identifiability, Minimax Needle-EMG Placement, and Safety-Constrained Virtual-Weakening Bounds on the OpenSim HYOID Cervical Model"
+  name: "DytBoNT: Certified Musculoskeletal Inverse Identifiability, Idealized Motor-Pool Sensor Brackets, and Benchmark Safety-Constrained Virtual-Weakening Bounds on the OpenSim HYOID Cervical Model"
   description: >-
     Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
     Houlberg of ten exact rational theorems for a pre-clinical computational
-    biomechanics benchmark derived from the open 72-muscle-actuator
-    Mortensen-Vasavada-Merryweather (2018) HYOID OpenSim cervical
-    musculoskeletal model (Mortensen2018.osim, SHA-256
+    biomechanics benchmark built on geometry extracted from the open
+    72-muscle-actuator Mortensen-Vasavada-Merryweather (2018) HYOID OpenSim
+    cervical model (Mortensen2018.osim, SHA-256
     f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b; XML not
-    redistributed). Three dimension-generic soundness theorems over Q prove:
-    (1) single-state Farkas duality and pairwise post-observation ambiguity
-    weak LP duality over [0, 1]^n; (2) combinatorial hitting-set minimax
-    k-sensor lower-bound soundness; and (3) exact bidirectional linearization
-    of bilinear post-weakening static equilibrium (v_i = (1 - w_i) u_i) plus
-    weak LP duality for L1 residual Pareto walls over [0, wMax]^n. Seven
-    model-specific theorems operate on the quantized integer moment-arm
-    matrices, force capacities, and benchmark cost/target arrays embedded in
-    Challenge.lean (indexed by Fin 28 bilateral cervical motor pools and Fin 6
-    COL-CAP DOFs, externally extracted from Mortensen2018.osim under idealized
-    static linear force-capacity mechanics f_i = F_max,i a_i): (4) quantized
-    force-capacity totals (47626 + 14704 = 62330 in 0.1 N units), positivity,
-    full row rank 6 of M0 via a rational right-inverse, caput/collis decoupling
-    of columns 9 and 3, and baseline Flex_20deg extensor capacities (53898 and
-    42982 mN*m); (5) effort-bounded Farkas activation bounds for R_Torticollis
-    and Anterocollis contrasted with an unconstrained Anterocollis pair having
-    index-11 (SCM_R) width >= 66/100; (6) a superficial 8-pool EMG barrier on
-    Mixed_Torti_Latero leaving index 18 (SemispinalisCervicis_L) ambiguous by
-    >= 2400 mN*m (2.40 N*m); (7) a two-sided minimax bracket [2060, 2080] mN*m
-    ([2.06, 2.08] N*m) for k <= 2 EMG subsets of the 24 candidate pools on
-    R_Laterocollis_Shoulder, strictly beating the greedy k = 2 witness
-    (>= 2480 mN*m) and illustrative 4-pool comparator witness (>= 2330 mN*m);
-    (8) a 3-pool R_Torticollis EMG panel (<= 750 mN*m) strictly outperforming
-    all 8 superficial pools (>= 1420 mN*m); (9) existence of feasible sparse
-    rational virtual-weakening allocations satisfying CertifiedSafeBoNT
-    (0 <= w_i <= 7/10, sparsity <= 4, dose <= 1500, anterior exposure <= 400,
+    redistributed) combined with explicitly benchmark-stipulated torque targets
+    and proxy cost weights. Three dimension-generic soundness theorems over Q
+    prove: (1) soundness of single-state Farkas-style upper-bound certificates
+    and coupled pairwise post-observation ambiguity upper-bound certificates
+    over [0, 1]^n (no converse or certificate-existence claim is formalized);
+    (2) combinatorial hitting-set lower-bound soundness for k-subset sensor
+    selection; and (3) exact bidirectional linearization of bilinear
+    post-weakening static equilibrium (v_i = (1 - w_i) u_i) plus soundness of
+    weak-LP-duality lower-bound certificates for L1 residual Pareto walls over
+    [0, wMax]^n. Seven model-specific theorems operate on quantized integer
+    arrays embedded in Challenge.lean (indexed by Fin 28 bilateral cervical
+    motor pools and Fin 6 COL-CAP DOFs under idealized static linear
+    force-capacity mechanics f_i = F_max,i a_i), separating XML-extracted
+    inputs (moment-arm torque matrices M(q), gravity and Simbody LinearBushing
+    equilibria, isometric force capacities forceCap10 / hyoidForceCap10, and
+    Flex_20deg extensor capacities extCapFlexP1 / extCapFlexP2) from
+    benchmark-stipulated inputs (canonical COL-CAP dystonic torque targets
+    tauExtra, effort-envelope caps eCap, KKT-verified minimum-L2-force
+    reduction matrices R, total-weakening proxy weights doseCost10, and
+    anterior-exposure proxy weights dysCost10): (4) quantized XML force-capacity
+    totals (47626 + 14704 = 62330 in 0.1 N units), positivity, full row rank 6
+    of M0 via a rational right-inverse, caput/collis decoupling signs on
+    columns 9 and 3, and baseline Flex_20deg extensor capacities (53898 and
+    42982 mN*m); (5) effort-bounded activation bounds for R_Torticollis and
+    Anterocollis contrasted with an unconstrained Anterocollis pair having
+    index-11 (SCM_R) width >= 66/100; (6)-(8) panel-comparison theorems
+    scoped strictly to an idealized sensor observation model in which each
+    sensor reports the exact activation of one motor pool (so upper bounds
+    apply to pairs of feasible states whose activations agree identically on
+    every observed motor pool; no physical needle-EMG observation or noise
+    model is formalized): (6) agreeing on all 8 superficial pool indices
+    sup8Idx on Mixed_Torti_Latero still permits feasible states differing by
+    >= 2400 mN*m (2.40 N*m) on index 18 (SemispinalisCervicis_L); (7) a
+    certified two-sided minimax bracket [2060, 2080] mN*m ([2.06, 2.08] N*m)
+    for subsets S <= emgSafeIdx of cardinality <= 2 on R_Laterocollis_Shoulder
+    (with latOpt2Idx = [3, 10] attaining <= 2080 mN*m, leaving open whether
+    latOpt2Idx is uniquely or strictly optimal within that 20 mN*m bracket),
+    strictly beating the greedy k = 2 witness (>= 2480 mN*m) and illustrative
+    4-pool comparator witness (>= 2330 mN*m); (8) the 3-pool R_Torticollis
+    panel tortiOpt3Idx (<= 750 mN*m) strictly outperforming all 8 superficial
+    pools sup8Idx (>= 1420 mN*m); (9) existence of feasible sparse rational
+    virtual-weakening vectors satisfying CertifiedSafeBoNT (0 <= w_i <= 7/10,
+    at most 4 nonzero motor-pool entries, benchmark total-weakening proxy
+    dotQ doseCost10 w <= 1500, benchmark anterior-exposure proxy
+    dotQ dysCost10 w <= 400 on a 0.1-scale dimensionless proxy scale,
     Flex_20deg extensor reserves >= 75%, and exact 5-posture static
     equilibrium) with L1 residuals <= 5700, 5425, 2020, and 4450 mN*m across
     Retrocollis, Anterocollis, R_Torticollis, and Mixed_Torti_Latero
     (feasibility and residual upper bounds, not MILP global optimality); and
     (10) benchmark constraint-violation witnesses when safety guards are
     omitted (Retrocollis Flex_20deg collis extensor reserve < 53%;
-    Anterocollis anterior exposure >= 1970 in 0.1 U units) together with a
-    universal LP-duality Anterocollis Pareto wall proving L1 residual >= 5422
-    mN*m (against baseline L1 norm 6000 mN*m, i.e., relief <= 578/6000 < 9.64%)
-    for every w in [0, 7/10]^28 satisfying dotQ dysCost10 w <= 400, independent
-    of dose budget or sparsity. Strictly a pre-clinical computational
-    biomechanics benchmark; not clinical dosing software. Zero sorry in
-    Solution, zero native_decide, zero Float, and standard axioms only
+    Anterocollis benchmark anterior-exposure proxy dotQ dysCost10 w >= 1970 on
+    the 0.1-scale proxy scale) together with a universal Anterocollis Pareto
+    wall proving L1 residual >= 5422 mN*m (against baseline L1 norm 6000 mN*m,
+    i.e., relief <= 578/6000 < 9.64%) for every w in [0, 7/10]^28 satisfying
+    dotQ dysCost10 w <= 400, independent of total-weakening proxy budget or
+    motor-pool support count. Strictly a pre-clinical computational
+    biomechanics benchmark; not clinical dosing software, and proxy inequalities
+    do not represent administered clinical doses or clinical exposure. Zero
+    sorry in Solution, zero native_decide, zero Float, and standard axioms only
     [propext, Quot.sound, Classical.choice].
   authors:
     - "Anders Houlberg"
@@ -76,10 +97,10 @@ sources:
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Original formalization and companion v1.0.0 technical paper
+      Original formalization and companion v1.0.1 technical paper
       (dyt2_bont_opensim_lean4.pdf) by Anders Houlberg (ORCID
       0009-0001-5943-3957, Ainders Math Lab, Copenhagen), distributed
-      alongside this repository in the v1.0.0 release archive. Presents the
+      alongside this repository in the v1.0.1 release archive. Presents the
       ten theorems formalized in Challenge.lean and Solution.lean.
   - title: "The inclusion of hyoid muscles improve moment generating capacity and dynamic simulations in musculoskeletal models of the head and neck"
     authors:
@@ -94,10 +115,11 @@ sources:
     note: >-
       Source of the open 72-muscle-actuator HYOID OpenSim head-neck model
       (52 cervical postural actuators grouped into 28 bilateral motor pools
-      plus 20 excluded hyoid actuators) whose externally extracted, integer-
-      quantized moment-arm matrices and force capacities appear in
-      Challenge.lean and DytBoNT/Data.lean. The third-party XML file is cited
-      by SHA-256 and URL rather than redistributed in this repository.
+      plus 20 excluded hyoid actuators) from which moment-arm torque matrices,
+      passive/gravity baseline equilibria, isometric force capacities, and
+      Flex_20deg extensor capacities are externally extracted and quantized.
+      The third-party XML file is cited by SHA-256 and URL rather than
+      redistributed in this repository.
   - title: "Linear Programming and Extensions"
     authors:
       - "George B. Dantzig"
@@ -108,8 +130,8 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Classical background for weak LP duality and Farkas-style linear
-      certificates; Theorems 1 and 3 specialize bounded-box and L1-residual
-      weak LP duality directly over Q.
+      certificates; Theorems 1 and 3 prove soundness of bounded-box and
+      L1-residual upper/lower-bound certificates directly over Q.
 
 related_formalizations: []
 
@@ -126,14 +148,15 @@ automation:
         leanchecker --fresh, nanoda_bin, con-ron --verified, and Lake
         Comparator check every proof and certificate independently.
     - method: "agent"
-      framework: "Codex CLI"
-      models:
-        - "gpt-6.3-astra"
+      framework: "Independent read-only automated adversarial audit harness"
       tool_setup: >-
         Six independent read-only pre-submission hostile blind automated audits
-        by gpt-6.3-astra (reasoning effort xhigh), culminating in RC6 sign-off
-        (0 blockers, 0 major findings, 1 minor finding concerning an off-chain
-        MASI spline script outside this Lean repository, 0 nits).
+        on RC6 (0 blockers, 0 major findings, 1 minor finding concerning an
+        off-chain MASI spline script outside this Lean repository, 0 nits).
+        v1.0.1 subsequently incorporated five editorial precision refinements
+        (Theorem 7 declaration rename to laterocollis_k2_minimax_emg_bracket_thm,
+        docstring updates, and metadata precision) and was fully re-verified
+        across all four Lean v4.36.0 checkers and Lake Comparator.
   notes: >-
     Directed, supervised, and maintained by Anders Houlberg, Ainders Math Lab,
     Copenhagen (ORCID: 0009-0001-5943-3957; this author oversight is not an
@@ -144,11 +167,13 @@ automation:
 status:
   scope: >-
     Proves the ten theorems stated in Challenge.lean over Q about general
-    LP/hitting-set/linearization soundness and the hardcoded integer-quantized
-    biomechanical arrays extracted externally from Mortensen2018.osim. Strictly
-    a pre-clinical computational biomechanics benchmark under idealized static
-    linear force-capacity mechanics (f_i = F_max,i a_i): it does not model full
-    Hill/Millard muscle-tendon dynamics, biological neurotoxin diffusion,
+    certificate/hitting-set/linearization soundness and the quantized integer
+    arrays combining XML-extracted HYOID mechanics with benchmark-stipulated
+    torque targets and proxy cost weights. Strictly a pre-clinical computational
+    biomechanics benchmark under idealized static linear force-capacity
+    mechanics (f_i = F_max,i a_i) and idealized exact motor-pool activation
+    observation: it does not model full Hill/Millard muscle-tendon dynamics,
+    needle-EMG measurement physics/noise, biological neurotoxin diffusion,
     formulation-specific clinical unit conversions, immunogenicity, or central
     neuroplasticity, and must not be used for clinical dosing. The only sorry
     placeholders are the ten theorem bodies in Challenge.lean.
@@ -189,7 +214,7 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "DytBoNT.laterocollis_k2_exact_minimax_emg_optimality_thm"
+    - declaration: "DytBoNT.laterocollis_k2_minimax_emg_bracket_thm"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -212,97 +237,120 @@ status:
 
 fidelity:
   divergences: >-
-    All biomechanical arrays and predicates in DytBoNT/Data.lean and
-    DytBoNT/Defs.lean mirror Challenge.lean; Comparator mechanically verifies
-    agreement of the ten selected theorem statements (and permitted axioms)
-    between isolated Challenge.lean and Solution.lean builds rather than
-    checking textual file identity. External data-extraction and modeling
-    boundaries: (1) Challenge.lean does not parse OpenSim XML or carry string
-    muscle names; moment-arm torque matrices, gravity torques, Simbody
-    LinearBushing passive torques, and Clarabel KKT-verified minimum-L2-force
-    reduction matrices are extracted externally from Mortensen2018.osim and
-    integer-quantized (mN*m, 0.1 N, 0.1 U) by Python scripts outside Lean
-    (audited off-chain by check_dataset_fidelity.py), and anatomical names in
-    prose refer to the fixed Fin 28 motor-pool and Fin 6 COL-CAP DOF index
-    mapping; (2) in Theorem 4, forceCap10.sum = 47626 and
+    All arrays and predicates in DytBoNT/Data.lean and DytBoNT/Defs.lean mirror
+    Challenge.lean; Comparator mechanically verifies agreement of the ten
+    selected theorem statements (and permitted axioms) between isolated
+    Challenge.lean and Solution.lean builds rather than checking textual file
+    identity. Explicit provenance separation and modeling boundaries:
+    (1) XML-extracted vs. benchmark-stipulated inputs: Challenge.lean does not
+    parse OpenSim XML or carry string muscle names. Moment-arm torque matrices
+    M(q), passive Simbody LinearBushing and gravity equilibria, isometric force
+    capacities (forceCap10, hyoidForceCap10), and Flex_20deg extensor capacities
+    (extCapFlexP1, extCapFlexP2) are extracted externally from Mortensen2018.osim
+    and quantized to integers (mN*m and 0.1 N) by Python scripts outside Lean
+    (audited off-chain by check_dataset_fidelity.py). By contrast, canonical
+    COL-CAP dystonic torque targets (tauExtra), effort caps (eCap), Clarabel
+    minimum-L2-force reduction matrices (R), total-weakening proxy weights
+    (doseCost10), and anterior-exposure proxy weights (dysCost10, both on a
+    0.1-scale dimensionless benchmark proxy scale) are benchmark-stipulated
+    choices rather than XML properties or patient clinical measurements.
+    Anatomical names in prose refer to the fixed external Fin 28 motor-pool and
+    Fin 6 COL-CAP DOF index mapping.
+    (2) Theorem 1 proves soundness of admissible Farkas-style upper-bound
+    certificates (assuming dual multipliers) rather than full LP duality
+    converse or certificate existence.
+    (3) Idealized exact motor-pool observation model (Theorems 6-8): each
+    sensor is idealized as reporting the exact activation of one motor pool, so
+    upper bounds apply strictly to pairs of feasible states (a1, a2) satisfying
+    exact equality AgreeOn S a1 a2 on every observed motor pool; Challenge.lean
+    contains no physical needle-EMG signal or noise model.
+    (4) Theorem 7 (laterocollis_k2_minimax_emg_bracket_thm) certifies a
+    two-sided bracket [2060, 2080] mN*m (universal lower bound >= 2060 mN*m
+    over all S <= emgSafeIdx with S.card <= 2; upper bound <= 2080 mN*m for
+    latOpt2Idx = [3, 10]), leaving open whether latOpt2Idx uniquely minimizes
+    worst-case ambiguity inside that 20 mN*m gap.
+    (5) In Theorem 4, forceCap10.sum = 47626 and
     forceCap10.sum + hyoidForceCap10 = 62330 reflect the sum of 0.1 N-quantized
-    cervical and hyoid totals (whereas raw XML force capacity 6232.8594 N
-    rounds to all72ForceCap10 = 62329); (3) static linear force-capacity
-    mechanics (f_i = F_max,i a_i, a_i in [0, 1]) omit Millard muscle-tendon
-    force-length/pennation/tendon dynamics and the XML 0.01 activation floor,
-    group 52 cervical actuators into 28 uniform-activation bilateral motor
-    pools, exclude the 20 hyoid actuators, and use benchmark dose/anterior-
-    exposure weights and canonical COL-CAP torque targets rather than
-    patient-specific clinical measurements; (4) Theorem 9 certifies existence
-    of feasible sparse rational allocations meeting CertifiedSafeBoNT and the
-    stated L1Residual upper bounds (not MILP global optimality in Lean);
-    (5) Theorem 10's two failure witnesses omit safety guards (Retrocollis
-    omits sparsity and equilibrium guards; Anterocollis satisfies sparsity <= 4
-    and dose <= 1500 while omitting equilibrium guards), and the universal
-    Anterocollis Pareto wall certifies L1Residual >= 5422 mN*m (which implies
-    relief <= 578/6000 < 9.64% against baseline L1 norm 6000 mN*m).
+    cervical and hyoid totals (raw XML force capacity 6232.8594 N rounds to
+    all72ForceCap10 = 62329).
+    (6) Static linear force-capacity mechanics (f_i = F_max,i a_i, a_i in [0, 1])
+    omit Millard muscle-tendon force-length/pennation/tendon dynamics and the
+    XML 0.01 activation floor, group 52 cervical actuators into 28 uniform-
+    activation bilateral motor pools, and exclude the 20 hyoid actuators.
+    (7) Theorem 9 certifies existence of feasible sparse rational vectors
+    meeting CertifiedSafeBoNT (counting nonzero motor-pool entries <= 4 and
+    bounding benchmark proxies dotQ doseCost10 w <= 1500 and dotQ dysCost10 w
+    <= 400, not clinical injections, administered doses, or clinical exposure)
+    and L1Residual upper bounds (not MILP global optimality in Lean).
+    (8) Theorem 10's two failure witnesses omit safety guards (Retrocollis omits
+    motor-pool support and equilibrium guards; Anterocollis satisfies support
+    <= 4 and doseCost10 proxy <= 1500 while omitting equilibrium guards and
+    incurring anterior-exposure proxy dotQ dysCost10 w >= 1970 on the 0.1-scale
+    benchmark proxy scale); the universal Anterocollis Pareto wall certifies
+    L1Residual >= 5422 mN*m (implying relief <= 578/6000 < 9.64% against
+    baseline L1 norm 6000 mN*m) for every w in [0, 7/10]^28 with
+    dotQ dysCost10 w <= 400.
 
 review:
   status: "agent-reviewed"
   reviewers:
-    - "gpt-6.3-astra (xhigh; six independent read-only pre-submission hostile blind automated audits, culminating in RC6 sign-off with 0 blockers, 0 major findings, 1 minor finding in an off-chain Python script, 0 nits; not external human peer review)"
+    - "Independent read-only automated adversarial audits (six pre-submission passes on RC6, 0 blockers, 0 major findings, 1 minor finding in an off-chain Python script, 0 nits; not external human peer review)"
   notes: >-
     No external human mathematical or clinical peer review was completed prior
-    to submission. Anders Houlberg directed the project, reviewed theorem
+    to publication. Anders Houlberg directed the project, reviewed theorem
     statements, provenance metadata, and release artifacts, and approved
-    publication. Pre-submission verification on the frozen Lean 4.36.0 sources
-    passed all 8 gates: manifest/hygiene/dataset-fidelity/v0.4-schema checks,
-    lake --wfail build Solution (0 warnings), 455-declaration axiom and
-    0-Float audit, leanchecker --fresh -v Solution, leanexport + nanoda_bin
-    (8,649 decls) + con-ron --verified --jobs=2 (7,880 decls), a local
-    unsandboxed lake comparator check, and 4/4 tamper tests, alongside six
-    independent read-only blind audits by gpt-6.3-astra (xhigh). All 9/9 Lean
-    source files plus LICENSE, comparator.json, lakefile.toml,
-    lake-manifest.json, and lean-toolchain in this v1.0.0 release are 100%
-    SHA-256 byte-identical to audited RC6. Palomar's own Linux x86_64 bwrap
-    mechanical verification and automated editorial review run prior to
-    registration and are separate from pre-submission review.
+    publication. v1.0.0 passed full Linux x86_64 bubblewrap mechanical
+    verification on Palomar (Actions run 51426826693, conclusion success);
+    v1.0.1 incorporates all five editorial precision refinements from that
+    review (Theorem 7 declaration rename to laterocollis_k2_minimax_emg_bracket_thm,
+    explicit XML-vs-benchmark provenance separation, Farkas-certificate
+    soundness wording, explicit exact-motor-pool sensor idealization, and
+    benchmark-proxy labeling in CertifiedSafeBoNT) while keeping all proof
+    certificates and numerical bounds intact, and was fully re-verified across
+    all four Lean v4.36.0 checkers (lake --wfail build Solution, leanchecker
+    --fresh -v Solution, nanoda_bin, con-ron --verified --jobs=2), Lake
+    Comparator, and whole-project axiom/0-Float audit.
 
 alignment:
   namespace: "DytBoNT"
   statements:
-    - source: "Theorem 1 (General Farkas & Pairwise Post-EMG LP Duality): single-state upper-bound soundness over [0, 1]^n with M a = tau and F^T a <= E, plus coupled pairwise post-observation ambiguity upper-bound soundness for feasible pairs (a, a') agreeing on predicate P"
+    - source: "Theorem 1 (Soundness of Farkas-Style Single-State & Pairwise Post-Observation Upper-Bound Certificates): assuming admissible nonnegative dual multipliers over Q, certifies single-state upper bounds over [0, 1]^n with M a = tau and F^T a <= E, plus coupled pairwise post-observation ambiguity upper bounds for feasible pairs (a, a') agreeing identically on predicate P (soundness only; no converse or certificate existence)"
       lean: "DytBoNT.lp_farkas_identifiability_soundness_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 2 (General Hitting-Set Minimax Sensor Lower Bound): if every witness (j, a1, a2) in W is feasible in A with w_j (a1_j - a2_j) >= theta and every subset S <= E of size <= k agrees on some witness in W, then every S <= E of size <= k leaves worst-case weighted ambiguity >= theta"
+    - source: "Theorem 2 (General Hitting-Set Minimax Sensor Lower-Bound Soundness): if every witness (j, a1, a2) in W is feasible in A with w_j (a1_j - a2_j) >= theta and every subset S <= E of size <= k agrees identically on some witness in W, then every S <= E of size <= k leaves worst-case weighted ambiguity >= theta under exact motor-pool observation"
       lean: "DytBoNT.hitting_set_minimax_emg_lower_bound_soundness_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 3 (General Linearized Post-Weakening Equilibrium & L1 Pareto Wall): bidirectional equivalence of 0 <= v_i <= uCap (1 - w_i), M v = tau with bilinear M diag(1 - w) u = tau for 0 <= u_i <= uCap (0 <= w_i < 1, 0 <= uCap), plus weak LP duality lower bound on L1 residual sum_r |tau_r - (R w)_r| under w in [0, wMax]^n and dys^T w <= G"
+    - source: "Theorem 3 (General Linearized Post-Weakening Equilibrium & L1 Pareto-Wall Certificate Soundness): bidirectional equivalence of 0 <= v_i <= uCap (1 - w_i), M v = tau with bilinear M diag(1 - w) u = tau for 0 <= u_i <= uCap (0 <= w_i < 1, 0 <= uCap), plus soundness of dual lower-bound certificates for L1 residual sum_r |tau_r - (R w)_r| under w in [0, wMax]^n and dys^T w <= G"
       lean: "DytBoNT.post_weakening_antigravity_and_safety_soundness_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 4 (Quantized HYOID Anatomical Invariants): forceCap10.sum = 47626 (4762.6 N), forceCap10.sum + hyoidForceCap10 = 62330 (6233.0 N), strict positivity of all 28 capacities, full row rank 6 of M0 via a Fin 28 -> Fin 6 -> Q right-inverse, caput/collis decoupling signs on column 9 (ObliquusCapInf_R) and column 3 (LevatorScapulae_R), and baseline Flex_20deg extensor sums extCapFlexP1.sum = 53898 and extCapFlexP2.sum = 42982 mN*m"
+    - source: "Theorem 4 (Quantized XML-Extracted HYOID Anatomical Invariants): forceCap10.sum = 47626 (4762.6 N), forceCap10.sum + hyoidForceCap10 = 62330 (6233.0 N), strict positivity of all 28 capacities, full row rank 6 of M0 via a Fin 28 -> Fin 6 -> Q right-inverse, caput/collis decoupling signs on column 9 (ObliquusCapInf_R) and column 3 (LevatorScapulae_R), and baseline Flex_20deg extensor sums extCapFlexP1.sum = 53898 and extCapFlexP2.sum = 42982 mN*m"
       lean: "DytBoNT.hyoid_model_exact_anatomical_invariants_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 5 (Farkas Identifiability Bounds vs. Unconstrained Width): under FeasibleAct, R_Torticollis enforces a_9 >= 79/100 (ObliquusCapInf_R), a_5 >= 92/100 (LongusCapitis_R), and 28/100 <= a_26 <= 40/100 (UpperTrapezius_L); Anterocollis enforces a_4, a_5 >= 54/100 (LongusCapitis L/R) and 12/100 <= a_10, a_11 <= 20/100 (SCM L/R); whereas FeasibleUncon on Anterocollis admits aLo, aHi with aHi_11 - aLo_11 >= 66/100 (SCM_R)"
+    - source: "Theorem 5 (Certificate-Certified Activation Bounds vs. Unconstrained Width): under FeasibleAct, R_Torticollis enforces a_9 >= 79/100 (ObliquusCapInf_R), a_5 >= 92/100 (LongusCapitis_R), and 28/100 <= a_26 <= 40/100 (UpperTrapezius_L); Anterocollis enforces a_4, a_5 >= 54/100 (LongusCapitis L/R) and 12/100 <= a_10, a_11 <= 20/100 (SCM L/R); whereas FeasibleUncon on Anterocollis admits aLo, aHi with aHi_11 - aLo_11 >= 66/100 (SCM_R)"
       lean: "DytBoNT.torticollis_and_anterocollis_farkas_identifiability_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 6 (Superficial 8-Pool EMG Barrier): on Mixed_Torti_Latero, there exist effort-bounded feasible activations a1, a2 agreeing on all 8 superficial indices sup8Idx yet differing by mixedWNorm_18 * (a1_18 - a2_18) >= 2400 mN*m (2.40 N*m on index 18, SemispinalisCervicis_L)"
+    - source: "Theorem 6 (Superficial 8-Pool Exact-Observation Barrier): under the idealized sensor model where each observed channel reports the exact activation of one motor pool, on Mixed_Torti_Latero there exist effort-bounded feasible activations a1, a2 agreeing identically on all 8 superficial pool indices sup8Idx yet differing by mixedWNorm_18 * (a1_18 - a2_18) >= 2400 mN*m (2.40 N*m on index 18, SemispinalisCervicis_L)"
       lean: "DytBoNT.superficial_emg_identifiability_barrier_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 7 (Two-Sided k <= 2 Minimax EMG Bracket on R_Laterocollis_Shoulder): observing latOpt2Idx = [3, 10] bounds weighted ambiguity <= 2080 mN*m (2.08 N*m) across all 28 pools; every subset S <= emgSafeIdx with S.card <= 2 (all 276 pairs and smaller subsets) admits an agreeing feasible pair with weighted ambiguity >= 2060 mN*m (2.06 N*m); latGreedy2Idx = [21, 23] admits an agreeing pair >= 2480 mN*m and latClin4Idx = [3, 11, 21, 27] admits an agreeing pair >= 2330 mN*m on index 10 (SCM_L)"
-      lean: "DytBoNT.laterocollis_k2_exact_minimax_emg_optimality_thm"
+    - source: "Theorem 7 (Two-Sided k <= 2 Minimax Bracket Under Idealized Exact Motor-Pool Observation on R_Laterocollis_Shoulder): under the idealized model where each sensor reports the exact activation of one motor pool, every feasible pair (a1, a2) agreeing identically on latOpt2Idx = [3, 10] satisfies weighted ambiguity <= 2080 mN*m (2.08 N*m) across all 28 pools, while every subset S <= emgSafeIdx with S.card <= 2 (all 276 pairs and smaller subsets) admits an agreeing feasible pair with weighted ambiguity >= 2060 mN*m (2.06 N*m), certifying the bracket [2060, 2080] mN*m (without proving exact optimality of latOpt2Idx inside that 20 mN*m gap); latGreedy2Idx = [21, 23] admits an agreeing pair >= 2480 mN*m and latClin4Idx = [3, 11, 21, 27] admits an agreeing pair >= 2330 mN*m on index 10 (SCM_L)"
+      lean: "DytBoNT.laterocollis_k2_minimax_emg_bracket_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 8 (3-Pool EMG Outperforms All 8 Superficial Pools on R_Torticollis): observing tortiOpt3Idx = [12, 14, 26] bounds weighted ambiguity <= 750 mN*m (0.75 N*m) across all 28 pools, whereas agreeing on all 8 superficial indices sup8Idx admits a feasible pair with weighted ambiguity >= 1420 mN*m (1.42 N*m) on index 14 (ScalenusMedPost_L)"
+    - source: "Theorem 8 (3-Pool Exact-Observation Panel Outperforms All 8 Superficial Pools on R_Torticollis): under the idealized sensor model where each sensor reports the exact activation of one motor pool, every feasible pair (a1, a2) agreeing identically on tortiOpt3Idx = [12, 14, 26] has weighted ambiguity <= 750 mN*m (0.75 N*m) across all 28 pools, whereas agreeing identically on all 8 superficial indices sup8Idx admits a feasible pair with weighted ambiguity >= 1420 mN*m (1.42 N*m) on index 14 (ScalenusMedPost_L)"
       lean: "DytBoNT.torticollis_k3_beats_all8_superficial_emg_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 9 (Existence of Certified Safe Sparse Virtual-Weakening Allocations): existence of rational w satisfying CertifiedSafeBoNT (0 <= w_i <= 7/10, sparsity <= 4, dose <= 1500, anterior exposure <= 400, Flex_20deg caput/collis extensor reserves >= 75%, and exact 5-posture static equilibrium) with L1Residual <= 5700 (Retrocollis), <= 5425 (Anterocollis), <= 2020 (R_Torticollis), and <= 4450 mN*m (Mixed_Torti_Latero); feasibility and residual upper bounds, not MILP global optimality"
+    - source: "Theorem 9 (Existence of Benchmark-Safe Sparse Virtual-Weakening Vectors): existence of rational w satisfying CertifiedSafeBoNT (0 <= w_i <= 7/10, at most 4 nonzero motor-pool entries, benchmark total-weakening proxy dotQ doseCost10 w <= 1500, benchmark anterior-exposure proxy dotQ dysCost10 w <= 400 on a 0.1-scale dimensionless proxy scale, Flex_20deg caput/collis extensor reserves >= 75%, and exact 5-posture static equilibrium) with L1Residual <= 5700 (Retrocollis), <= 5425 (Anterocollis), <= 2020 (R_Torticollis), and <= 4450 mN*m (Mixed_Torti_Latero); certifies feasibility and residual upper bounds, not MILP global optimality"
       lean: "DytBoNT.certified_safe_bont_allocations_four_phenotypes_thm"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 10 (Constraint-Violation Witnesses & Universal Anterocollis Pareto Wall): existence of a Retrocollis witness (0 <= w <= 7/10, dose <= 1500, L1Residual <= 4340, omitting sparsity/equilibrium guards) dropping Flex_20deg collis extensor reserve strictly below 53%; existence of an Anterocollis witness (0 <= w <= 7/10, sparsity <= 4, dose <= 1500, L1Residual <= 3550, omitting equilibrium guards) incurring anterior exposure dotQ dysCost10 w >= 1970 (197.0 U); and universal lower bound L1Residual >= 5422 mN*m (relief <= 578/6000 < 9.64% against baseline 6000 mN*m) for every w in [0, 7/10]^28 with dotQ dysCost10 w <= 400"
+    - source: "Theorem 10 (Benchmark Constraint-Violation Witnesses & Universal Anterocollis Pareto Wall): existence of a Retrocollis witness (0 <= w <= 7/10, benchmark total-weakening proxy dotQ doseCost10 w <= 1500, L1Residual <= 4340, omitting motor-pool support and equilibrium guards) dropping Flex_20deg collis extensor reserve strictly below 53%; existence of an Anterocollis witness (0 <= w <= 7/10, at most 4 nonzero motor-pool entries, benchmark total-weakening proxy dotQ doseCost10 w <= 1500, L1Residual <= 3550, omitting equilibrium guards) incurring benchmark anterior-exposure proxy dotQ dysCost10 w >= 1970 (on the 0.1-scale benchmark proxy scale, vs. proxy cap 400); and universal lower bound L1Residual >= 5422 mN*m (relief <= 578/6000 < 9.64% against baseline 6000 mN*m) for every w in [0, 7/10]^28 with benchmark anterior-exposure proxy dotQ dysCost10 w <= 400"
       lean: "DytBoNT.unsafe_bont_failure_witnesses_and_pareto_wall_thm"
       module: "Solution"
       status: "proved"

@@ -14,12 +14,12 @@ import Mathlib.Tactic.FieldSimp
 # DytBoNT.Farkas
 
 General mathematical foundations (Theorems 1–3) over `ℚ`:
-1. `lp_farkas_identifiability_soundness` — single-state Farkas duality and pairwise post-EMG
-   ambiguity LP duality.
+1. `lp_farkas_identifiability_soundness` — soundness of single-state Farkas-style upper-bound
+   certificates and pairwise post-observation ambiguity upper-bound certificates over `[0, 1]^n`.
 2. `hitting_set_minimax_emg_lower_bound_soundness` — finite witness-pair hitting-set lower bound
-   for minimax `k`-muscle needle-EMG placement.
+   for minimax `k`-sensor placement under idealized exact motor-pool observation.
 3. `post_weakening_antigravity_and_safety_soundness` — linearized post-weakening anti-gravity
-   equilibrium equivalence and `L1`-residual Pareto-wall LP duality.
+   equilibrium equivalence and `L1`-residual Pareto-wall upper/lower-bound certificate soundness.
 -/
 
 @[expose] public section

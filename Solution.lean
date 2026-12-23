@@ -119,7 +119,7 @@ theorem superficial_emg_identifiability_barrier_thm :
       (mixedWNorm.getD 18 0 : ℚ) * (a1 ⟨18, by decide⟩ - a2 ⟨18, by decide⟩) ≥ 2400 :=
   superficial_emg_identifiability_barrier
 
-theorem laterocollis_k2_exact_minimax_emg_optimality_thm :
+theorem laterocollis_k2_minimax_emg_bracket_thm :
     (∀ a1 a2 : Fin 28 → ℚ,
       FeasibleAct laterocollisM laterocollisTau forceCap10 laterocollisECap a1 →
       FeasibleAct laterocollisM laterocollisTau forceCap10 laterocollisECap a2 →
@@ -141,7 +141,7 @@ theorem laterocollis_k2_exact_minimax_emg_optimality_thm :
       FeasibleAct laterocollisM laterocollisTau forceCap10 laterocollisECap a2 ∧
       AgreeOn latClin4Idx a1 a2 ∧
       (laterocollisWNorm.getD 10 0 : ℚ) * (a1 ⟨10, by decide⟩ - a2 ⟨10, by decide⟩) ≥ 2330) :=
-  laterocollis_k2_exact_minimax_emg_optimality
+  laterocollis_k2_minimax_emg_bracket
 
 theorem torticollis_k3_beats_all8_superficial_emg_thm :
     (∀ a1 a2 : Fin 28 → ℚ,

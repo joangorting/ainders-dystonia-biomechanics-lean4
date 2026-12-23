@@ -8,16 +8,19 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Data.Nat.Notation
 
 /-!
-Exact rationalized anatomical matrices and parameters extracted from the open
+Exact quantized anatomical matrices extracted from the open
 Mortensen-Vasavada-Merryweather (2018) HYOID 72-actuator OpenSim head-neck model
-(Mortensen2018.osim, SHA-256: f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b).
+(Mortensen2018.osim, SHA-256: f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b),
+combined with benchmark-stipulated torque targets and weakening/anterior-exposure proxy weights.
 
-Units:
-- Moment-arm torque matrices M(q) and target torques tau: millinewton-meters (mN*m).
-- Muscle maximum isometric forces F: deci-newtons (0.1 N).
-- BoNT dose coefficients c and dysphagia-weighted coefficients dys: deci-units (0.1 U).
-- The 28 clinical cervical bilateral muscle groups cover all 52 cervical postural actuators;
-  the remaining 20 hyoid swallowing actuators (total force 1470.4 N) are excluded from injection.
+Units and provenance:
+- XML-extracted: moment-arm torque matrices M(q) and passive/gravity equilibria (mN*m),
+  and muscle maximum isometric forces F (deci-newtons, 0.1 N).
+- Benchmark-stipulated: canonical COL-CAP dystonic torque targets tauExtra (mN*m),
+  total-weakening proxy coefficients doseCost10, and anterior-exposure proxy coefficients
+  dysCost10 (both on a 0.1-scale dimensionless benchmark proxy scale; not clinical dosing units).
+- The 28 bilateral cervical motor pools cover all 52 cervical postural actuators;
+  the remaining 20 hyoid actuators (total force 1470.4 N) are excluded from the benchmark.
 -/
 
 @[expose] public section

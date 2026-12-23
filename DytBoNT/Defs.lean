@@ -14,8 +14,8 @@ public import Mathlib.Data.Finset.Card
 # DytBoNT.Defs
 
 Statement-level definitions over `ℚ` for cervical musculoskeletal inverse identifiability,
-minimax needle-EMG sensor placement, and safety-constrained virtual-weakening allocation
-on the open 72-actuator OpenSim HYOID cervical model (`Mortensen2018.osim`).
+idealized exact-motor-pool sensor placement, and benchmark safety-constrained virtual-weakening
+allocation derived from the open 72-actuator OpenSim HYOID cervical model (`Mortensen2018.osim`).
 -/
 
 @[expose] public section
@@ -36,7 +36,8 @@ def FeasibleAct (M : List (List Int)) (tau : List Int) (F : List Int) (eCap : In
     (a : Fin 28 → ℚ) : Prop :=
   FeasibleUncon M tau a ∧ dotQ F a ≤ (eCap : ℚ)
 
-/-- Two activation vectors agree on every muscle index listed in `S`. -/
+/-- Two activation vectors agree exactly on every motor-pool index listed in `S`
+(idealized sensor observation model in which each sensor reports the exact activation of one motor pool). -/
 def AgreeOn (S : List Nat) (a a' : Fin 28 → ℚ) : Prop :=
   ∀ i : Fin 28, i.1 ∈ S → a i = a' i
 
@@ -53,15 +54,15 @@ def PostWeakeningEquil (M : List (List Int)) (tau : List Int) (uCap : ℚ)
 def L1Residual (R : List (List Int)) (tauExtra : List Int) (w : Fin 28 → ℚ) : ℚ :=
   ∑ r : Fin 6, |(tauExtra.getD r.1 0 : ℚ) - dotQ (R.getD r.1 []) w|
 
-/-- Sparsity predicate: at most `K` muscles receive nonzero weakening. -/
+/-- Sparsity predicate: at most `K` motor-pool entries of `w` are nonzero. -/
 def SparsityAtMost (K : Nat) (w : Fin 28 → ℚ) : Prop :=
   (Finset.univ.filter (fun i : Fin 28 => w i ≠ 0)).card ≤ K
 
-/-- Certified safety specification for a sparse cervical virtual-weakening allocation `w`:
-1. Per-muscle weakening bound `0 ≤ w_i ≤ 7/10` (≤ 70% isometric attenuation),
-2. Sparsity cap `‖w‖_0 ≤ 4` injected muscles,
-3. Total-session dose cap `≤ 150.0 U` (`1500` in `0.1 U`),
-4. Anterior dysphagia-exposure cap `≤ 40.0 U` (`400` in `0.1 U`),
+/-- Certified benchmark safety specification for a sparse cervical virtual-weakening vector `w`:
+1. Per-motor-pool weakening bound `0 ≤ w_i ≤ 7/10` (≤ 70% isometric capacity attenuation),
+2. Motor-pool support cap `‖w‖_0 ≤ 4` nonzero motor-pool entries,
+3. Benchmark total-weakening proxy cap `dotQ doseCost10 w ≤ 1500` (`0.1`-scale benchmark proxy units; not clinical administered dose),
+4. Benchmark anterior-exposure proxy cap `dotQ dysCost10 w ≤ 400` (`0.1`-scale benchmark proxy units; not clinical dysphagia exposure),
 5. Anti-gravity extensor torque reserve `≥ 75%` of baseline in `Flex_20deg` (both Caput and Collis),
 6. Exact post-weakening voluntary anti-gravity equilibrium across all 5 functional postures
    (`Neutral`, `Flex_20deg`, `Ext_15deg`, `RTilt_15deg`, `LTilt_15deg`). -/

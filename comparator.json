@@ -8,7 +8,7 @@
     "DytBoNT.hyoid_model_exact_anatomical_invariants_thm",
     "DytBoNT.torticollis_and_anterocollis_farkas_identifiability_thm",
     "DytBoNT.superficial_emg_identifiability_barrier_thm",
-    "DytBoNT.laterocollis_k2_exact_minimax_emg_optimality_thm",
+    "DytBoNT.laterocollis_k2_minimax_emg_bracket_thm",
     "DytBoNT.torticollis_k3_beats_all8_superficial_emg_thm",
     "DytBoNT.certified_safe_bont_allocations_four_phenotypes_thm",
     "DytBoNT.unsafe_bont_failure_witnesses_and_pareto_wall_thm"

@@ -237,7 +237,7 @@ private theorem t7_c4_agr_ok :
 private theorem t7_c4_gap_ok :
     checkGapGeInt laterocollisWNorm 10 t7_clin4_a1 t7_clin4_a2 2330 = true := by decide
 
-theorem laterocollis_k2_exact_minimax_emg_optimality :
+theorem laterocollis_k2_minimax_emg_bracket :
     (∀ a1 a2 : Fin 28 → ℚ,
       FeasibleAct laterocollisM laterocollisTau forceCap10 laterocollisECap a1 →
       FeasibleAct laterocollisM laterocollisTau forceCap10 laterocollisECap a2 →
