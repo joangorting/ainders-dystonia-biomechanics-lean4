@@ -39,3 +39,7 @@ lake --wfail build Solution
 ```
 
 Verified in Lean `v4.36.0` + Mathlib `v4.36.0` across all four independent checkers (`lake --wfail build Solution`, `leanchecker --fresh -v Solution`, `nanoda_bin`, and `con-ron --verified --jobs=2`), `lake comparator` (`10/10` theorems), and whole-project `#print axioms` / `0`-`Float` audit (`v1.0.0` also passed official Palomar Linux `x86_64` `bwrap` mechanical verification in Actions run `51426826693`; `v1.0.1` applies all five editorial precision refinements and re-verifies all four checkers).
+
+## AI-Assisted Research & Verification Disclosure
+
+This work was conducted by **Anders Houlberg** (Research Lead, Ainders Math Lab, Copenhagen, Denmark) using Ainders Math Lab's AI-assisted mathematical research and formal-verification workflow, covering literature analysis, search-heuristic engineering, formalization, code synthesis, and independent multi-model adversarial review. Every mathematical claim and certificate in this repository is independently machine-checked by formal proof kernels and/or deterministic external verifiers, and the human author takes full responsibility for the release.
